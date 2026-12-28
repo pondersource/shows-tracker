@@ -10,13 +10,12 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
     build: { sourcemap: true },
-    base: process.env.NODE_ENV === 'staging' ? '/shows-tracker/' : '/',
     publicDir: fileURLToPath(new URL('./src/assets/public/', import.meta.url)),
     plugins: [
         Aerogel({
             name: 'Shows Tracker',
             description: 'Track your favorite shows',
-            baseUrl: 'https://noeldemartin.github.io/shows-tracker/',
+            baseUrl: 'https://shows-tracker.pondersource.com/',
             themeColor: '#000000',
             icons: {
                 '192x192': 'android-chrome-192x192.png',
@@ -38,6 +37,7 @@ export default defineConfig({
         Workspace(),
     ],
     fmt: {
+        ignorePatterns: ['src/assets/public/storage'],
         semi: true,
         singleQuote: true,
         tabWidth: 4,
@@ -46,6 +46,7 @@ export default defineConfig({
         sortTailwindcss: true,
     },
     lint: {
+        ignorePatterns: ['src/assets/public/storage'],
         options: {
             typeAware: true,
             typeCheck: true,

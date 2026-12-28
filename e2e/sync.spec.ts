@@ -3,7 +3,6 @@ import {
     interceptRequests,
     podUrl,
     press,
-    localFirstLogin,
     solidReset,
     waitSync,
     solidCreateDocument,
@@ -13,6 +12,7 @@ import {
     comboboxSelect,
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
+import { storageLogin } from '@e2e/lib/login';
 import { test, expect } from '@e2e/lib/setup';
 import { SolidStore, turtleToQuads } from '@noeldemartin/solid-utils';
 import { objectWithoutEmpty, range } from '@noeldemartin/utils';
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 
 test('imports a show from tmdb', async ({ page }) => {
     // Log in
-    await localFirstLogin(page);
+    await storageLogin(page);
 
     // Import
     const createDocument = interceptRequests(page, 'PATCH', podUrl('/shows/*'));
@@ -62,7 +62,7 @@ test('imports a show from tmdb', async ({ page }) => {
 
 test('imports a pending show from tmdb and starts watching', async ({ page }) => {
     // Log in
-    await localFirstLogin(page);
+    await storageLogin(page);
 
     // Import
     const updateDocument = interceptRequests(page, 'PATCH', podUrl('/shows/*'));
@@ -123,7 +123,7 @@ test('pulls in existing shows & updates', async ({ page }) => {
         '/shows/freaks-and-geeks-1999/season-1/episode-2',
         requiredFixture('/turtle/freaks-and-geeks-s01e02.ttl'),
     );
-    await localFirstLogin(page);
+    await storageLogin(page);
 
     // See shows
     await see(page, 'Freaks and Geeks (2)');
@@ -190,7 +190,7 @@ test('skips containers with deep last modified dates', async ({ page }) => {
     await solidCreateDocument('/settings/privateTypeIndex', requiredFixture('/turtle/type-index.ttl'));
 
     // Log in
-    await localFirstLogin(page);
+    await storageLogin(page);
 
     // First Sync
     await press(page, 'Open account');
@@ -234,7 +234,7 @@ test('identifies and synchronizes a show missing tmdbId', async ({ page }) => {
 
     const updateDocument = interceptRequests(page, 'PATCH', podUrl('/shows/*'));
 
-    await localFirstLogin(page);
+    await storageLogin(page);
 
     // Go to show page
     await press(page, 'View all shows');

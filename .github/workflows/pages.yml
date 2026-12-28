@@ -1,0 +1,74 @@
+name: Publish
+
+on:
+    pull_request:
+    push:
+        branches: [soukai-bis]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - uses: voidzero-dev/setup-vp@v1
+              with:
+                  node-version-file: '.node-version'
+                  cache: true
+            - run: vp test
+            - run: vp build
+              env:
+                  # Optional: without it, people enter their own key. It is readable in the published files.
+                  VITE_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+            - uses: actions/checkout@v6
+              with:
+                  repository: pondersource/remotestorage.js
+                  ref: 607acc5a474c28e08ca3836de71d20c9bdff7ca1
+                  path: atomic-storage-source
+                  persist-credentials: false
+            - uses: actions/checkout@v6
+              with:
+                  repository: ontola/atomic-server
+                  ref: fb640fb54657ef826db8ec7ca55e24587faab1da
+                  path: atomic-sdk-source
+                  persist-credentials: false
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: atomic-sdk-source/browser/package.json
+            - run: pnpm install --frozen-lockfile && pnpm --filter @tomic/utils build
+              working-directory: atomic-sdk-source/browser
+            - run: node atomic-storage-source/scripts/build-atomic-sdk.mjs atomic-sdk-source dist/storage/atomic-sdk
+
+            - name: Add the custom domain, and open the app on every address
+              run: |
+                  printf '%s\n' 'shows-tracker.pondersource.com' > dist/CNAME
+                  cp dist/index.html dist/404.html
+                  touch dist/.nojekyll
+            # Asks for the Pages site, which a pull request doesn't need.
+            - if: github.event_name != 'pull_request'
+              uses: actions/configure-pages@v5
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: dist
+
+    deploy:
+        if: github.event_name != 'pull_request'
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - uses: actions/deploy-pages@v4
+              id: deployment

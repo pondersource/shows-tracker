@@ -1,6 +1,7 @@
 <template>
     <Page>
         <h2 class="text-2xl font-bold">Search</h2>
+        <TMDBApiKey />
         <form class="mt-2" @submit.prevent="search()">
             <Input v-model="query" label="Search" label-class="sr-only" placeholder="Search for a show" class="mt-2" />
             <Button class="mt-2 w-full" submit>Search</Button>
@@ -37,6 +38,10 @@
             </ul>
             <p v-else>No results found</p>
         </template>
+
+        <p class="mt-8 text-sm text-gray-500">
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
+        </p>
     </Page>
 </template>
 

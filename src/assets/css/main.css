@@ -2,3 +2,10 @@
 @import '@aerogel/plugin-solid';
 @import '@aerogel/plugin-local-first';
 @import '@aerogel/plugin-routing';
+
+/* Give the storage widget its own space under the page, where it can't cover any controls. */
+#storage-widget {
+    position: static !important;
+    flex: none;
+    align-self: flex-end;
+}
