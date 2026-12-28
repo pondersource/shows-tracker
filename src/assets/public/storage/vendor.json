@@ -1,8 +1,8 @@
 {
     "remotestorage-all.js": {
-        "source": "https://github.com/pondersource/remotestorage.js/pull/15",
-        "package": "remotestoragejs-2.0.0-beta.10-pondersource.10-atomic.1.tgz",
-        "sha256": "ba40c8522773406b032011cc3d5190e9734dc8f8a52098000e949372db192a4e"
+        "source": "https://github.com/pondersource/remotestorage.js/tree/f211bb8600fd03e40f609d4ac15e172aefe4db2b",
+        "package": "remotestoragejs-2.0.0-beta.10-pondersource.14.tgz",
+        "sha256": "3675836f087a8be370acfc69a26760993c505aad58ddc678c964bed57e8ab69e"
     },
     "widget.js": {
         "source": "https://github.com/pondersource/remotestorage-widget/pull/9",
