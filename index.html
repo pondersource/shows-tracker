@@ -9,8 +9,15 @@
         {{ favicons() }}
         {{ socialMeta() }}
     </head>
-    <body class="bg-background text-primary-text size-full text-base leading-tight font-normal antialiased">
-        <div id="app" class="loading h-full"></div>
+    <body
+        class="bg-background text-primary-text flex size-full flex-col text-base leading-tight font-normal antialiased"
+    >
+        <div id="app" class="loading min-h-0 flex-1 overflow-auto"></div>
+        <div id="storage-widget"></div>
+        <script src="/storage/remotestorage-all.js"></script>
+        <script src="/storage/atomic-sdk-loader.js"></script>
+        <script src="/storage/widget.js"></script>
+        <script src="/storage/modules.js"></script>
         <script type="module" src="./src/main.ts"></script>
     </body>
 </html>

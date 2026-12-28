@@ -1,5 +1,5 @@
 import { Service } from '@aerogel/core';
-import { facade } from '@noeldemartin/utils';
+import { facade, Storage } from '@noeldemartin/utils';
 import { z } from 'zod';
 
 const TMDBShowSchema = z.object({
@@ -61,13 +61,21 @@ export type TMDBShowDetails = z.infer<typeof TMDBShowDetailsSchema>;
 export type TMDBSeasonDetails = z.infer<typeof TMDBSeasonDetailsSchema>;
 export type TMDBShowExternalIds = z.infer<typeof TMDBShowExternalIdsSchema>;
 
+const API_KEY_STORAGE = 'tmdb-api-key';
+
 export class TMDBService extends Service {
-    private apiKey = import.meta.env.VITE_TMDB_API_KEY as string;
+    /** Without a key in this build, everybody has to use their own. */
+    public readonly needsPersonalKey = !import.meta.env.VITE_TMDB_API_KEY;
     private baseUrl = 'https://api.themoviedb.org/3';
-    private defaultParams: Record<string, string> = {
-        api_key: this.apiKey,
-        language: 'en-US',
-    };
+
+    public get apiKey(): string {
+        return (import.meta.env.VITE_TMDB_API_KEY as string) || (Storage.get<string>(API_KEY_STORAGE) ?? '');
+    }
+
+    /** The key stays in this browser, it is not part of the synchronized data. */
+    public setPersonalKey(apiKey: string): void {
+        Storage.set(API_KEY_STORAGE, apiKey.trim());
+    }
 
     public showUrl(show: TMDBShow): string {
         return `https://www.themoviedb.org/tv/${show.id}`;
@@ -140,9 +148,8 @@ export class TMDBService extends Service {
     ): Promise<z.infer<T>> {
         const url = new URL(`${this.baseUrl}/${path}`);
 
-        Object.entries(this.defaultParams).forEach(([key, value]) => {
-            url.searchParams.append(key, value);
-        });
+        url.searchParams.append('api_key', this.apiKey);
+        url.searchParams.append('language', 'en-US');
 
         Object.entries(parameters).forEach(([key, value]) => {
             url.searchParams.append(key, String(value));

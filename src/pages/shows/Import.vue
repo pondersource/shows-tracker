@@ -1,6 +1,7 @@
 <template>
     <Page>
         <h2 class="text-2xl font-bold">Import</h2>
+        <TMDBApiKey />
 
         <div v-if="!results" class="mt-4">
             <input

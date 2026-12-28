@@ -7,6 +7,6 @@
         </h1>
         <div class="grow" />
         <ErrorLogs />
-        <Account />
+        <StorageAccount />
     </header>
 </template>
