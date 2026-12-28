@@ -37,7 +37,7 @@ export default defineConfig({
         Workspace(),
     ],
     fmt: {
-        ignorePatterns: ['src/assets/public/storage'],
+        ignorePatterns: ['src/assets/public/storage', 'e2e/rs-stub'],
         semi: true,
         singleQuote: true,
         tabWidth: 4,
@@ -46,7 +46,7 @@ export default defineConfig({
         sortTailwindcss: true,
     },
     lint: {
-        ignorePatterns: ['src/assets/public/storage'],
+        ignorePatterns: ['src/assets/public/storage', 'e2e/rs-stub'],
         options: {
             typeAware: true,
             typeCheck: true,

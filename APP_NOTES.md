@@ -17,7 +17,11 @@ Use the Node.js version in `.node-version`, pnpm 11.5 and
 - `pnpm run type-check`
 - `pnpm exec vp test`
 - `pnpm build`
-- `pnpm e2e:test:chromium` for the browser tests, which start a Solid server
+- `pnpm e2e:test:chromium` for the browser tests, which start a Solid server.
+  `sync.spec.ts` uses the real rs.js with it, and `storage.spec.ts` replaces
+  rs.js with [e2e/rs-stub](e2e/rs-stub/README.md)
+- `pnpm exec playwright test storage.spec.ts` for only the tests without a
+  storage server, while `pnpm e2e:serve-app` runs
 
 ## Storage
 
